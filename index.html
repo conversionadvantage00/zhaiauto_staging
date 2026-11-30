@@ -1094,6 +1094,26 @@ html .cc{--cc-font:var(--font);--cc-title-font:var(--display);--cc-title-weight:
 .ctray.on ~ .wa-float{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 
 /* ---------- round 7: offer banners (section layout "promo") ---------- */
+/* 30 Nov 2026: offer slides with a set of photos that cross-fade, brand tabs over the photo */
+.pr-fade{position:absolute;inset:0}
+.pr-fade figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.1s ease}
+.pr-fade figure.on{opacity:1}
+.pr-fade figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--f,50% 50%);transform:scale(1.02);transition:transform 6.5s linear}
+.pr-s.on .pr-fade figure.on img{transform:scale(1.1)}
+.pr-media:has(.pr-fade)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55));pointer-events:none}
+.pr-tabs{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,18px);padding:0 clamp(16px,2.4vw,32px) clamp(14px,2vw,26px)}
+.pr-tabs button{all:unset;cursor:pointer;display:grid;gap:9px;color:rgba(255,255,255,.72);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:color .3s}
+.pr-tabs button.on,.pr-tabs button:hover{color:#fff}
+.pr-tabs button:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:2px}
+.pr-tabs i{display:block;height:2px;background:rgba(255,255,255,.32);position:relative;overflow:hidden}
+.pr-tabs button.on i::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:0 50%;animation:prtab var(--fade-t,3600ms) linear forwards}
+.pr-fade.paused ~ .pr-tabs button.on i::after{animation-play-state:paused}
+@keyframes prtab{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pr-logos{display:flex;align-items:center;gap:clamp(14px,1.6vw,22px);margin:12px 0 4px;flex-wrap:wrap}
+.pr-logos img{height:32px;width:auto;max-width:72px;object-fit:contain;opacity:.85}
+.pr-logos img[alt="Jeep"]{height:17px}
+@media (max-width:767px){.pr-fade figure img{object-position:var(--fm,var(--f,50% 50%))}.pr-tabs{gap:8px;padding:0 14px 12px}.pr-tabs button{font-size:10.5px;letter-spacing:.06em;gap:6px}.pr-logos img{height:24px}.pr-logos img[alt="Jeep"]{height:13px}.pr-logos{margin:8px 0 2px}}
+@media (prefers-reduced-motion:reduce){.pr-fade figure img{transform:none!important;transition:none}.pr-tabs button.on i::after{animation:none;transform:scaleX(1)}}
 .stock.is-promo .stock-head{margin-bottom:22px}
 .pr{margin:0 var(--gutter);position:relative}
 .pr-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:var(--r-card);outline:0}
@@ -1634,7 +1654,10 @@ html .cc{--cc-font:var(--font);--cc-title-font:var(--display);--cc-title-weight:
     "site/special-dec26-partner-van": "#7f8985",
     "site/special-dec26-landtrek-load": "#69655a",
     "site/special-dec26-landtrek-sc": "#5f5b5f",
-    "site/special-dec26-holiday-check": "#666668"
+    "site/special-dec26-hsc-citroen": "#5e5a59",
+    "site/special-dec26-hsc-peugeot": "#574a40",
+    "site/special-dec26-hsc-opel": "#667a8d",
+    "site/special-dec26-hsc-jeep": "#5c5b5a"
   },
   "meta": {
     "title": "Zhai Auto George | Peugeot, Citroën, Opel, Jeep & Fiat",
@@ -2239,17 +2262,60 @@ html .cc{--cc-font:var(--font);--cc-title-font:var(--display);--cc-title-weight:
           "id": "holiday-safety-check",
           "at": 0,
           "style": "split",
-          "image": "site/special-dec26-holiday-check",
-          "focus": "50% 50%",
+          "image": "site/special-dec26-hsc-peugeot",
           "tint": "#e9e3dc",
+          "images": [
+            {
+              "image": "site/special-dec26-hsc-citroen",
+              "label": "Citroën",
+              "focus": "50% 60%",
+              "focusMobile": "50% 62%"
+            },
+            {
+              "image": "site/special-dec26-hsc-peugeot",
+              "label": "Peugeot",
+              "focus": "50% 62%",
+              "focusMobile": "50% 60%"
+            },
+            {
+              "image": "site/special-dec26-hsc-opel",
+              "label": "Opel",
+              "focus": "50% 58%",
+              "focusMobile": "50% 58%"
+            },
+            {
+              "image": "site/special-dec26-hsc-jeep",
+              "label": "Jeep",
+              "focus": "50% 60%",
+              "focusMobile": "50% 58%"
+            }
+          ],
+          "logos": [
+            {
+              "logo": "brand/citroen.png",
+              "name": "Citroën"
+            },
+            {
+              "logo": "brand/peugeot.png",
+              "name": "Peugeot"
+            },
+            {
+              "logo": "brand/opel.png",
+              "name": "Opel"
+            },
+            {
+              "logo": "brand/jeep.png",
+              "name": "Jeep"
+            }
+          ],
           "kicker": "Service",
           "title": "Holiday Safety Check",
-          "sub": "Citroën, Peugeot, Jeep and Opel",
+          "sub": "",
           "headline": "From R99",
           "note": "Valid for 2021 models and earlier",
           "key": "Get road-trip ready | Before you leave for the holidays",
           "text": "Have your car checked at our George workshop before you hit the road. Advance bookings required.",
-          "terms": "Holiday Safety Check from R99. Valid for Citroën, Peugeot, Jeep and Opel models from 2021 and earlier. Advance bookings required. Ends 31 December 2026. Ts and Cs apply.",
+          "terms": "Holiday Safety Check from R99. Valid for Citroën, Peugeot, Opel and Jeep models from 2021 and earlier. Advance bookings required. Ends 31 December 2026. Ts and Cs apply.",
           "form": "service",
           "kind": "Holiday Safety Check (from R99)",
           "cta": "Book your check",
@@ -5430,10 +5496,13 @@ function promoSlide(v, i, n, s){
   const p = promoOf(v);
   const st = `--f:${esc(p.focus)};--fm:${esc(p.focusMobile)}${p.tint ? ';--tint:' + esc(p.tint) : ''}`;
   return `<article class="pr-s ${esc(p.style)}${i ? '' : ' on'}" style="${st}" data-id="${esc(v.id)}"${v.offer ? ` data-anchor="${esc(v.id)}"` : ''} role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}: ${esc(p.title + ' ' + p.sub)}" ${i ? 'aria-hidden="true" inert' : ''}>
-    <div class="pr-media">${p.watermark ? `<span class="pr-wm" aria-hidden="true">${esc(p.watermark)}</span>` : ''}${LZ(p.image, p.kind, `alt="${esc(p.title + ' ' + p.sub)}" draggable="false"`)}</div>
+    <div class="pr-media">${p.watermark ? `<span class="pr-wm" aria-hidden="true">${esc(p.watermark)}</span>` : ''}${(v.offer && (v.images || []).length > 1)
+      ? `<div class="pr-fade" data-fade>${v.images.map((m, j) => `<figure class="${j ? '' : 'on'}" style="--f:${esc(m.focus || '50% 50%')};--fm:${esc(m.focusMobile || m.focus || '50% 50%')}">${LZ(m.image, 'site', `alt="${esc(p.title + ': ' + (m.label || ''))}" draggable="false"`)}</figure>`).join('')}</div>
+        <div class="pr-tabs" role="tablist" aria-label="${esc(p.title)}">${v.images.map((m, j) => `<button type="button" role="tab" aria-selected="${j ? 'false' : 'true'}" class="${j ? '' : 'on'}" data-fade-to="${j}"><span>${esc(m.label || '')}</span><i></i></button>`).join('')}</div>`
+      : LZ(p.image, p.kind, `alt="${esc(p.title + ' ' + p.sub)}" draggable="false"`)}</div>
     <div class="pr-tx">
       ${p.badge ? `<span class="pr-badge">${esc(p.badge)}</span>` : ''}${p.kicker ? `<span class="eyb"><i aria-hidden="true"></i><span>${esc(p.kicker)}</span></span>` : ''}
-      <h3>${esc(p.title)}</h3>${p.sub ? `<p class="pr-sub">${esc(p.sub)}</p>` : ''}
+      <h3>${esc(p.title)}</h3>${p.sub ? `<p class="pr-sub">${esc(p.sub)}</p>` : ''}${v.offer && (v.logos || []).length ? `<p class="pr-logos">${v.logos.map(l => `<img src="${IMG(l.logo)}" alt="${esc(l.name)}" loading="lazy">`).join('')}</p>` : ''}
       <p class="pr-fig"><b class="num">${esc(p.headline)}</b>${p.note ? `<small>${esc(p.note)}</small>` : ''}</p>
       ${p.key ? (k => `<p class="pr-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>${esc(k[0])}</b>${k[1] ? `<i>${esc(k[1])}</i>` : ''}</span></p>`)(String(p.key).split('|').map(x => x.trim())) : ''}
       ${p.text ? `<p class="pr-txt">${esc(p.text)}</p>` : ''}
@@ -5481,7 +5550,24 @@ function fitPromo(box){
     while (b && tx.offsetHeight > H && fs > 22) { fs -= 2; b.style.fontSize = fs + 'px'; }
   });
 }
+function wireFades(){
+  $$('[data-fade]').forEach(f => {
+    const figs = [...f.children], tabs = $$('[data-fade-to]', f.parentNode), slide = f.closest('.pr-s'), T = 3600; let k = 0, last = performance.now();
+    f.parentNode.style.setProperty('--fade-t', T + 'ms');
+    const show = j => { k = (j + figs.length) % figs.length; last = performance.now();
+      figs.forEach((x, i) => x.classList.toggle('on', i === k));
+      tabs.forEach((b, i) => { b.classList.remove('on'); b.setAttribute('aria-selected', i === k); if (i === k) { void b.offsetWidth; b.classList.add('on'); } });
+      const im = figs[k].querySelector('img.lz'); if (im && !im.src) im.src = im.dataset.src; const nx = figs[(k + 1) % figs.length].querySelector('img.lz'); if (nx && !nx.src) nx.src = nx.dataset.src; };
+    tabs.forEach((b, i) => b.addEventListener('click', e => { e.stopPropagation(); show(i); }));
+    if (reduce) return;
+    let wasOn = false;
+    setInterval(() => { const on = slide.classList.contains('on') && !document.hidden;
+      if (on && !wasOn) show(k); wasOn = on;
+      if (on && performance.now() - last >= T) show(k + 1); }, 250);
+  });
+}
 function wirePromos(){
+  wireFades();
   let fitT = 0;
   const fitAll = () => $$('.pr').forEach(fitPromo);
   addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fitAll, 120); });

@@ -1633,7 +1633,8 @@ html .cc{--cc-font:var(--font);--cc-title-font:var(--display);--cc-title-weight:
     "site/special-dec26-c3-auto": "#90827a",
     "site/special-dec26-partner-van": "#7f8985",
     "site/special-dec26-landtrek-load": "#69655a",
-    "site/special-dec26-landtrek-sc": "#5f5b5f"
+    "site/special-dec26-landtrek-sc": "#5f5b5f",
+    "site/special-dec26-holiday-check": "#666668"
   },
   "meta": {
     "title": "Zhai Auto George | Peugeot, Citroën, Opel, Jeep & Fiat",
@@ -2232,7 +2233,30 @@ html .cc{--cc-font:var(--font);--cc-title-font:var(--display);--cc-title-weight:
         "special-opel-grandland",
         "special-jeep-wrangler-sahara"
       ],
-      "layout": "promo"
+      "layout": "promo",
+      "offers": [
+        {
+          "id": "holiday-safety-check",
+          "at": 0,
+          "style": "split",
+          "image": "site/special-dec26-holiday-check",
+          "focus": "50% 50%",
+          "tint": "#e9e3dc",
+          "kicker": "Service",
+          "title": "Holiday Safety Check",
+          "sub": "Citroën, Peugeot, Jeep and Opel",
+          "headline": "From R99",
+          "note": "Valid for 2021 models and earlier",
+          "key": "Get road-trip ready | Before you leave for the holidays",
+          "text": "Have your car checked at our George workshop before you hit the road. Advance bookings required.",
+          "terms": "Holiday Safety Check from R99. Valid for Citroën, Peugeot, Jeep and Opel models from 2021 and earlier. Advance bookings required. Ends 31 December 2026. Ts and Cs apply.",
+          "form": "service",
+          "kind": "Holiday Safety Check (from R99)",
+          "cta": "Book your check",
+          "call": "044 873 2582",
+          "callLabel": "Call 044 873 2582"
+        }
+      ]
     },
     {
       "id": "pre-owned",
@@ -2396,10 +2420,22 @@ html .cc{--cc-font:var(--font);--cc-title-font:var(--display);--cc-title-weight:
         "sub": "1.2T automatic, 5-seater",
         "headline": "R4 143 pm*",
         "note": "72 months | 10% deposit | 40% balloon",
-        "text": "6.50% linked interest rate. 5-year/100 000 km warranty.",
-        "terms": "*R386 500 retail. 72 months, 10% deposit (R38 650), 40% balloon (R154 600), 6.50% linked interest rate. Cost of credit R453 684. Excludes an initiation fee of R1 208 and a monthly service fee of R68 incl. VAT. 3-month payment holiday applies. Finance subject to approval. Ts and Cs apply. While stocks last.",
+        "text": "6.50% linked interest rate. 5-year/100 000 km warranty and 4-year/60 000 km service plan.",
+        "terms": "*R386 500 retail. 72 months, 10% deposit (R38 650), 40% balloon (R154 600), 6.50% linked interest rate. Cost of credit R453 684. Excludes an initiation fee of R1 208 and a monthly service fee of R68 incl. VAT. 3-month payment holiday applies. Includes a 5-year/100 000 km warranty and a 4-year/60 000 km service plan. Finance subject to approval. Ts and Cs apply. While stocks last.",
         "key": "3-month payment holiday"
-      }
+      },
+      "highlights": [
+        {
+          "title": "What's included",
+          "items": [
+            "3-month payment holiday",
+            "6.50% linked interest rate",
+            "5-year/100 000 km warranty",
+            "4-year/60 000 km service plan",
+            "6-speed automatic, 6.3 L/100 km"
+          ]
+        }
+      ]
     },
     {
       "id": "special-citroen-c3-max",
@@ -4945,7 +4981,7 @@ if (PG.headerCta) { const b = $('#head-cta'); b.hidden = false; b.textContent = 
   panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', 'Menu');
   panel.innerHTML = `<div class="mnav-top"><span class="mnav-logo"></span><button class="mnav-x" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <nav class="mnav-body" aria-label="Menu">
-      ${promos.map(x => big(x.label || x.title, '#' + x.id, x.vehicles.length && CNT.show ? x.vehicles.length + (x.layout === 'promo' ? ' offers' : '') : '')).join('')}
+      ${promos.map(x => big(x.label || x.title, '#' + x.id, x.vehicles.length && CNT.show ? (x.vehicles.length + (x.offers || []).length) + (x.layout === 'promo' ? ' offers' : '') : '')).join('')}
       ${brandSecs.length ? `<p class="mnav-lbl" style="--d:${d++}">Our brands</p><div class="mnav-brands" style="--d:${d++}">${brandSecs.map(x => { const b = logos[x.id], n = x.vehicles.length;
         return `<a href="#${esc(x.id)}">${b.logo ? `<img src="${IMG(b.logo)}" alt="" loading="lazy">` : ''}<span><b>${esc(x.label || b.name)}</b><small>${n} model${n === 1 ? '' : 's'}</small></span></a>`; }).join('')}</div>` : ''}
       ${rest.map(m => big(m[0], m[1])).join('')}
@@ -5380,6 +5416,7 @@ const cols3 = v => monthlyOf(v) != null && v.condition !== 'new';
 
 /* ---------- offer banners (round 7): a section with layout "promo" shows its cars as a slider of large banners ---------- */
 function promoOf(v){
+  if (v.offer) return Object.assign({style:'split', kind:'site', focus:'50% 50%', focusMobile: v.focusMobile || v.focus || '50% 50%', tint:'', watermark:'', kicker:'', badge:'', sub:'', headline:'', note:'', text:'', terms:'Ts and Cs apply.', key:''}, v);
   const p = v.promo || {}, m = monthlyOf(v), fixed = v.priceMode === 'fixed' && m != null;
   const style = p.style || (p.image ? 'full' : 'studio');
   return {style, image: p.image || v.images[0], kind: p.image ? 'site' : 'card', focus: p.focus || '50% 50%', focusMobile: p.focusMobile || p.focus || '50% 50%',
@@ -5392,7 +5429,7 @@ function promoOf(v){
 function promoSlide(v, i, n, s){
   const p = promoOf(v);
   const st = `--f:${esc(p.focus)};--fm:${esc(p.focusMobile)}${p.tint ? ';--tint:' + esc(p.tint) : ''}`;
-  return `<article class="pr-s ${esc(p.style)}${i ? '' : ' on'}" style="${st}" data-id="${esc(v.id)}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}: ${esc(p.title + ' ' + p.sub)}" ${i ? 'aria-hidden="true" inert' : ''}>
+  return `<article class="pr-s ${esc(p.style)}${i ? '' : ' on'}" style="${st}" data-id="${esc(v.id)}"${v.offer ? ` data-anchor="${esc(v.id)}"` : ''} role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}: ${esc(p.title + ' ' + p.sub)}" ${i ? 'aria-hidden="true" inert' : ''}>
     <div class="pr-media">${p.watermark ? `<span class="pr-wm" aria-hidden="true">${esc(p.watermark)}</span>` : ''}${LZ(p.image, p.kind, `alt="${esc(p.title + ' ' + p.sub)}" draggable="false"`)}</div>
     <div class="pr-tx">
       ${p.badge ? `<span class="pr-badge">${esc(p.badge)}</span>` : ''}${p.kicker ? `<span class="eyb"><i aria-hidden="true"></i><span>${esc(p.kicker)}</span></span>` : ''}
@@ -5400,12 +5437,14 @@ function promoSlide(v, i, n, s){
       <p class="pr-fig"><b class="num">${esc(p.headline)}</b>${p.note ? `<small>${esc(p.note)}</small>` : ''}</p>
       ${p.key ? (k => `<p class="pr-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>${esc(k[0])}</b>${k[1] ? `<i>${esc(k[1])}</i>` : ''}</span></p>`)(String(p.key).split('|').map(x => x.trim())) : ''}
       ${p.text ? `<p class="pr-txt">${esc(p.text)}</p>` : ''}
-      <div class="pr-acts"><button class="pg-btn pri" type="button" data-spot="${esc(v.id)}">${esc(s.cta || 'View offer')}</button><button class="pg-btn" type="button" data-enq="${esc(v.id)}">Enquire</button></div>
+      ${v.offer ? `<div class="pr-acts"><button class="pg-btn pri" type="button" data-offer-form="${esc(v.form || 'service')}" data-kind="${esc(v.kind || '')}" data-offer="${esc(v.id)}">${esc(v.cta || 'Book now')}</button>${v.call ? `<a class="pg-btn" href="tel:${esc(String(v.call).replace(/\s/g, ''))}" data-call>${esc(v.callLabel || 'Call ' + v.call)}</a>` : ''}</div>`
+        : `<div class="pr-acts"><button class="pg-btn pri" type="button" data-spot="${esc(v.id)}">${esc(s.cta || 'View offer')}</button><button class="pg-btn" type="button" data-enq="${esc(v.id)}">Enquire</button></div>`}
       ${p.terms ? `<p class="pr-terms">${esc(p.terms)}</p>` : ''}
     </div>
   </article>`;
 }
 function promoHTML(s, si, list){
+  list = list.slice(); (s.offers || []).filter(o => o && o.id && o.title).forEach(o => list.splice(Math.max(0, Math.min(list.length, o.at == null ? list.length : +o.at)), 0, Object.assign({offer:true}, o)));
   const n = list.length, pad = x => String(x).padStart(2, '0');
   return `<section class="stock is-promo" id="${s.id}" data-detail="${esc(s.detailStyle || POP.detailStyle)}" aria-labelledby="h-${s.id}">
     <div class="stock-head">
@@ -5451,6 +5490,9 @@ function wirePromos(){
     fitPromo(box);
     const tr = $('.pr-track', box), sl = [...tr.children], dots = $$('.pr-dots button', box), num = $('.pr-num b', box), sec = box.closest('.stock'), n = sl.length, T = 6500;
     $$('[data-enq]', box).forEach(b => b.addEventListener('click', () => { const v = V[b.dataset.enq]; if (v) { cur = v; openFormDrawer('enquire', v); } }));
+    $$('[data-offer-form]', box).forEach(b => b.addEventListener('click', () => { cur = null; openFormDrawer(b.dataset.offerForm, null);
+      const k = b.dataset.kind; if (k) { const sel = document.querySelector('#dr-body select[name="kind"]'); if (sel) { if (![...sel.options].some(o => o.value === k)) sel.add(new Option(k, k), 0); sel.value = k; } }
+      track('offer_click', {offer_id: b.dataset.offer}); }));
     if (n < 2) { sl.forEach(x => x.classList.add('on')); new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { lzAll(box); o.disconnect(); } }), {rootMargin:'100% 0px'}).observe(box); return; }
     box.style.setProperty('--pr-t', T + 'ms');
     if (reduce) box.classList.add('still');
@@ -5476,6 +5518,9 @@ function wirePromos(){
     tr.addEventListener('touchstart', pause, {passive:true}); tr.addEventListener('touchend', () => setTimeout(resume, 400), {passive:true});
     document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else tick(); });
     new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; if (seen) { lzAll(box); mark(i, true); tick(); } else clearTimeout(timer); }), {threshold:.35}).observe(box);
+    const toAnchor = () => { const h = decodeURIComponent(location.hash.slice(1)), k = h ? sl.findIndex(x => x.dataset.anchor === h) : -1; if (k < 0) return;
+      sec.scrollIntoView({block:'start'}); lzAll(box); requestAnimationFrame(() => { tr.scrollTo({left: sl[k].offsetLeft - x0(), behavior:'auto'}); mark(k, true); hold = true; box.classList.add('paused'); setTimeout(() => { hold = false; box.classList.remove('paused'); tick(); }, 15000); }); };
+    toAnchor(); addEventListener('hashchange', toAnchor);
     new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { lzAll(box); o.disconnect(); } }), {rootMargin:'100% 0px'}).observe(box);
   });
 }
@@ -5935,7 +5980,7 @@ function formHTML(type, v){
     `<div class="fld"><label for="${P}make">Make and model <em>*</em></label><input id="${P}make" name="make" required placeholder="e.g. Peugeot 2008"><div class="err"></div></div>
      <div class="fld"><label for="${P}reg">Registration number</label><input id="${P}reg" name="reg"></div>
      <div class="fld"><label for="${P}km">Mileage (km)</label><input id="${P}km" name="km" inputmode="numeric"></div>
-     <div class="fld"><label for="${P}kind">Type of work</label><select id="${P}kind" name="kind"><option>Scheduled service</option><option>Repair or fault</option><option>Warranty work</option><option>Diagnostics</option><option>Other</option></select></div>
+     <div class="fld"><label for="${P}kind">Type of work</label><select id="${P}kind" name="kind"><option>Scheduled service</option><option>Holiday Safety Check (from R99)</option><option>Repair or fault</option><option>Warranty work</option><option>Diagnostics</option><option>Other</option></select></div>
      <div class="fld"><label for="${P}date">Preferred date <em>*</em></label><input id="${P}date" name="date" type="date" required><div class="err"></div></div>
      <div class="fld"><label for="${P}time">Drop-off time</label><select id="${P}time" name="time"><option>Early morning</option><option>Mid-morning</option><option>Afternoon</option></select></div>
      <div class="fld full"><label for="${P}msg">Anything we should know?</label><textarea id="${P}msg" name="msg" placeholder="Noises, warning lights, extra work"></textarea></div>

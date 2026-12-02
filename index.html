@@ -1657,7 +1657,8 @@ html .cc{--cc-font:var(--font);--cc-title-font:var(--display);--cc-title-weight:
     "site/special-dec26-hsc-citroen": "#5e5a59",
     "site/special-dec26-hsc-peugeot": "#574a40",
     "site/special-dec26-hsc-opel": "#667a8d",
-    "site/special-dec26-hsc-jeep": "#5c5b5a"
+    "site/special-dec26-hsc-jeep": "#5c5b5a",
+    "site/special-dec26-rubicon": "#5c5b5a"
   },
   "meta": {
     "title": "Zhai Auto George | Peugeot, Citroën, Opel, Jeep & Fiat",
@@ -1873,7 +1874,7 @@ html .cc{--cc-font:var(--font);--cc-title-font:var(--display);--cc-title-weight:
           "focusMobile": "70% 62%",
           "kicker": "Jeep",
           "title": "Gladiator. Go further.",
-          "text": "Wrangler and Gladiator, with 4x4 on every model. See the December Wrangler Sahara offer under Specials.",
+          "text": "Wrangler and Gladiator, with 4x4 on every model. See the December Wrangler Sahara and Rubicon offers under Specials.",
           "cta": "Explore Jeep",
           "href": "#jeep"
         }
@@ -2254,12 +2255,14 @@ html .cc{--cc-font:var(--font);--cc-title-font:var(--display);--cc-title-weight:
         "special-peugeot-partner-swb",
         "special-peugeot-partner-lwb",
         "special-opel-grandland",
-        "special-jeep-wrangler-sahara"
+        "special-jeep-wrangler-sahara",
+        "special-jeep-wrangler-rubicon"
       ],
       "layout": "promo",
       "offers": [
         {
           "id": "holiday-safety-check",
+          "until": "2026-12-31",
           "at": 0,
           "style": "split",
           "image": "site/special-dec26-hsc-peugeot",
@@ -2862,6 +2865,40 @@ html .cc{--cc-font:var(--font);--cc-title-font:var(--display);--cc-title-weight:
         "text": "8.16% linked interest rate. Or buy at just R1 315 900 with trade assist of up to R160 000.",
         "terms": "*R1 315 900 retail. 48 months, 10% deposit (R131 590), Guaranteed Future Value 69% (R907 971), 8.16% linked interest rate. Instalment includes a monthly service fee of R69 incl. VAT. Cost of credit R1 526 704. Excludes an initiation fee of R1 208. Finance subject to approval. Ts and Cs apply. While stocks last.",
         "key": "48-month Guaranteed Future Value | Future value guaranteed at 69% (R907 971)"
+      }
+    },
+    {
+      "id": "special-jeep-wrangler-rubicon",
+      "slug": "special-jeep-wrangler-rubicon",
+      "model": "",
+      "condition": "new",
+      "year": "2026",
+      "make": "Jeep",
+      "title": "Jeep Wrangler",
+      "sub": "Rubicon 2.0L 4x4 automatic, 4-door",
+      "extra": "8-speed automatic · electric roof",
+      "transmission": "Automatic",
+      "fuel": "Petrol",
+      "price": 1090000,
+      "priceMode": "cash",
+      "images": [
+        "cars/jeep-wrangler-rubicon-0",
+        "cars/jeep-wrangler-rubicon-1"
+      ],
+      "promo": {
+        "style": "split-rev",
+        "image": "site/special-dec26-rubicon",
+        "focus": "50% 60%",
+        "focusMobile": "50% 58%",
+        "tint": "#e9ecef",
+        "kicker": "Jeep",
+        "title": "Jeep Wrangler Rubicon",
+        "sub": "2.0L 4x4, 8-speed automatic, 4-door",
+        "headline": "R1 090 000",
+        "note": "Cash price incl. VAT",
+        "text": "The 4-door Rubicon 4x4 with a 2.0L engine, an 8-speed automatic and an electric roof.",
+        "terms": "December 2026 cash offer. Cash price R1 090 000 incl. VAT. Subject to stock availability. Ts and Cs apply.",
+        "key": "December 2026 cash offer | Subject to stock availability"
       }
     },
     {
@@ -3780,14 +3817,12 @@ html .cc{--cc-font:var(--font);--cc-title-font:var(--display);--cc-title-weight:
       "extra": "",
       "transmission": "Automatic",
       "fuel": "Petrol",
-      "price": 1366900,
-      "priceMode": "fixed",
+      "price": 1090000,
+      "priceMode": "cash",
       "images": [
         "cars/jeep-wrangler-rubicon-0",
         "cars/jeep-wrangler-rubicon-1"
-      ],
-      "monthlyFixed": 13379,
-      "monthlyNote": "Jeep South Africa's published finance offer, checked 23 November 2026: 36 months, 10% deposit, 75% guaranteed future value (15 000 km a year), 7.91% linked interest rate, retail price R1 366 900 incl. VAT. Excludes the R1 208 initiation fee and R68 monthly service fee. Subject to finance approval. Ts and Cs apply; final terms depend on the finance house."
+      ]
     },
     {
       "id": "jeep-gladiator-rubicon",
@@ -5047,7 +5082,7 @@ if (PG.headerCta) { const b = $('#head-cta'); b.hidden = false; b.textContent = 
   panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', 'Menu');
   panel.innerHTML = `<div class="mnav-top"><span class="mnav-logo"></span><button class="mnav-x" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <nav class="mnav-body" aria-label="Menu">
-      ${promos.map(x => big(x.label || x.title, '#' + x.id, x.vehicles.length && CNT.show ? (x.vehicles.length + (x.offers || []).length) + (x.layout === 'promo' ? ' offers' : '') : '')).join('')}
+      ${promos.map(x => big(x.label || x.title, '#' + x.id, x.vehicles.length && CNT.show ? (x.vehicles.length + (x.offers || []).filter(offerLive).length) + (x.layout === 'promo' ? ' offers' : '') : '')).join('')}
       ${brandSecs.length ? `<p class="mnav-lbl" style="--d:${d++}">Our brands</p><div class="mnav-brands" style="--d:${d++}">${brandSecs.map(x => { const b = logos[x.id], n = x.vehicles.length;
         return `<a href="#${esc(x.id)}">${b.logo ? `<img src="${IMG(b.logo)}" alt="" loading="lazy">` : ''}<span><b>${esc(x.label || b.name)}</b><small>${n} model${n === 1 ? '' : 's'}</small></span></a>`; }).join('')}</div>` : ''}
       ${rest.map(m => big(m[0], m[1])).join('')}
@@ -5512,8 +5547,11 @@ function promoSlide(v, i, n, s){
     </div>
   </article>`;
 }
+/* An offer with "until" (YYYY-MM-DD) shows up to and including that day, South African time (UTC+2, no DST). */
+function offerLive(o){ return !!o && (!o.until || new Date(Date.now() + 7200000).toISOString().slice(0, 10) <= String(o.until)); }
+function offerKinds(form){ return DATA.sections.flatMap(x => (x.offers || []).filter(o => offerLive(o) && o.title && o.kind && (o.form || 'service') === form)).map(o => `<option>${esc(o.kind)}</option>`).join(''); }
 function promoHTML(s, si, list){
-  list = list.slice(); (s.offers || []).filter(o => o && o.id && o.title).forEach(o => list.splice(Math.max(0, Math.min(list.length, o.at == null ? list.length : +o.at)), 0, Object.assign({offer:true}, o)));
+  list = list.slice(); (s.offers || []).filter(o => o && o.id && o.title && offerLive(o)).forEach(o => list.splice(Math.max(0, Math.min(list.length, o.at == null ? list.length : +o.at)), 0, Object.assign({offer:true}, o)));
   const n = list.length, pad = x => String(x).padStart(2, '0');
   return `<section class="stock is-promo" id="${s.id}" data-detail="${esc(s.detailStyle || POP.detailStyle)}" aria-labelledby="h-${s.id}">
     <div class="stock-head">
@@ -6066,7 +6104,7 @@ function formHTML(type, v){
     `<div class="fld"><label for="${P}make">Make and model <em>*</em></label><input id="${P}make" name="make" required placeholder="e.g. Peugeot 2008"><div class="err"></div></div>
      <div class="fld"><label for="${P}reg">Registration number</label><input id="${P}reg" name="reg"></div>
      <div class="fld"><label for="${P}km">Mileage (km)</label><input id="${P}km" name="km" inputmode="numeric"></div>
-     <div class="fld"><label for="${P}kind">Type of work</label><select id="${P}kind" name="kind"><option>Scheduled service</option><option>Holiday Safety Check (from R99)</option><option>Repair or fault</option><option>Warranty work</option><option>Diagnostics</option><option>Other</option></select></div>
+     <div class="fld"><label for="${P}kind">Type of work</label><select id="${P}kind" name="kind"><option>Scheduled service</option>${offerKinds('service')}<option>Repair or fault</option><option>Warranty work</option><option>Diagnostics</option><option>Other</option></select></div>
      <div class="fld"><label for="${P}date">Preferred date <em>*</em></label><input id="${P}date" name="date" type="date" required><div class="err"></div></div>
      <div class="fld"><label for="${P}time">Drop-off time</label><select id="${P}time" name="time"><option>Early morning</option><option>Mid-morning</option><option>Afternoon</option></select></div>
      <div class="fld full"><label for="${P}msg">Anything we should know?</label><textarea id="${P}msg" name="msg" placeholder="Noises, warning lights, extra work"></textarea></div>
